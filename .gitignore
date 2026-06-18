@@ -9,4 +9,3 @@ uploads/
 *.log
 coverage/
 .nyc_output/
-*.md
