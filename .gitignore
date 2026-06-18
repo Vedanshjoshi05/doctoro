@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.env
+build/
+dist/
+.DS_Store
+logs/
+uploads/
+*.log
+coverage/
+.nyc_output/
+*.md
