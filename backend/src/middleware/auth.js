@@ -30,10 +30,13 @@ const protect = async (req, res, next) => {
     req.user = user;
     next();
   } catch (err) {
-    if (err.name === 'JsonWebTokenError') throw ApiError.unauthorized('Invalid token');
-    if (err.name === 'TokenExpiredError') throw ApiError.unauthorized('Token expired');
-    throw err;
-  }
+  console.log("JWT ERROR:", err.message);
+
+  if (err.name === 'JsonWebTokenError') throw ApiError.unauthorized('Invalid token');
+  if (err.name === 'TokenExpiredError') throw ApiError.unauthorized('Token expired');
+
+  throw err;
+}
 };
 
 const authorize = (...roles) => (req, res, next) => {
